@@ -80,4 +80,5 @@ if (!html.includes('src="./native.js"')) {
 }
 
 fs.writeFileSync(output, html, 'utf8');
+fs.copyFileSync(path.join(root, 'mobile/native.js'), path.join(outputDir, 'native.js'));
 console.log('Prepared native web bundle with local reminder UI and deep-link auth support.');
