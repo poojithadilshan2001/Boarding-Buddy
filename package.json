@@ -1,0 +1,19 @@
+{
+  "name": "boarding-buddy-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native Android build for Boarding Buddy",
+  "scripts": {
+    "build:android": "node mobile/prepare.mjs && vite build --config mobile/vite.config.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/local-notifications": "^8.3.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "vite": "^7.0.0"
+  }
+}
