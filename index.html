@@ -177,6 +177,126 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Final viewport layout: keep the bottom navigation in the screen flow,
+   and let only the content area scroll when a device is too short. */
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{
+ display:flex;
+ flex-direction:column;
+ height:100dvh;
+ min-height:100dvh;
+ padding:0;
+}
+.app-header{flex:0 0 auto;width:100%;padding-top:calc(var(--bb-safe-top) + 13px);padding-bottom:17px}
+main{
+ display:flex;
+ flex:1 1 auto;
+ flex-direction:column;
+ width:100%;
+ min-height:0;
+ max-width:720px;
+ margin:0 auto;
+ padding:10px 13px 8px;
+ overflow-y:auto;
+ overscroll-behavior-y:contain;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:none;
+}
+main::-webkit-scrollbar{display:none}
+#app{display:flex;flex:1 1 auto;flex-direction:column;width:100%;height:100%;min-height:0}
+.view.active{flex:1 0 auto}
+#homeView.active{display:flex;flex-direction:column;min-height:100%;height:auto}
+#homeView .recent-panel{margin-top:auto;margin-bottom:2px;flex-shrink:0}
+.bottom{
+ position:relative;
+ inset:auto;
+ z-index:2;
+ display:flex;
+ flex:0 0 auto;
+ width:100%;
+ padding:5px 8px calc(5px + var(--bb-safe-bottom));
+ background:var(--surface);
+ border-top:1px solid var(--line);
+ box-shadow:0 -3px 14px #173f3808;
+}
+.bottom .nav{width:min(720px,100%);min-height:61px;margin:0 auto}
+.bottom .nav button{min-height:55px;padding:5px 4px;border-radius:13px;font-size:11px}
+.bottom .nav button span{font-size:21px;margin-bottom:2px}
+@media(max-height:940px){
+ .app-header{padding-bottom:14px}
+ main{padding-top:8px;padding-bottom:6px}
+ #homeView .month-switch{margin:2px 0 8px;padding:7px}
+ #homeView .balance-hero{padding:15px 17px 14px;margin-bottom:9px}
+ #homeView .hero-value{font-size:32px;margin:9px 0 4px}
+ #homeView .stats-grid{gap:8px;margin:7px 0 10px}
+ #homeView .stat-card{padding:10px 12px}
+ #homeView .stat-icon{width:27px;height:27px;margin-bottom:6px}
+ #homeView .stat-value{font-size:19px;margin-top:3px}
+ #homeView .section-heading{margin:10px 2px 6px}
+ #homeView .status-panel{padding:2px 13px}
+ #homeView .payment-status-row{padding:9px 0}
+ #homeView .status-symbol{width:32px;height:32px;flex-basis:32px}
+ #homeView .home-actions{margin:9px 0 4px;gap:8px}
+ #homeView .action-btn{min-height:48px}
+ #homeView .recent-panel{padding:9px 12px;margin-bottom:1px}
+ #homeView .recent-heading{margin-bottom:3px}
+ #homeView .recent-empty{padding:3px 0 0}
+ .bottom{padding-top:3px;padding-bottom:calc(3px + var(--bb-safe-bottom))}
+ .bottom .nav{min-height:55px}
+ .bottom .nav button{min-height:50px}
+}
+@media(max-height:820px){
+ .app-header{padding-top:calc(var(--bb-safe-top) + 8px);padding-bottom:10px}
+ header h1{font-size:23px;margin:3px 0}
+ main{padding:6px 11px 4px}
+ #homeView .month-switch{padding:6px;margin-bottom:6px}
+ #homeView .month-arrow{width:36px;height:36px;flex-basis:36px}
+ #homeView .today-btn{min-height:36px}
+ #homeView .balance-hero{padding:12px 15px;margin-bottom:7px}
+ #homeView .hero-value{font-size:29px;margin:7px 0 3px}
+ #homeView .stats-grid{gap:6px;margin:5px 0 7px}
+ #homeView .stat-card{padding:8px 10px}
+ #homeView .stat-icon{width:24px;height:24px;margin-bottom:4px}
+ #homeView .stat-label{font-size:10px}
+ #homeView .stat-value{font-size:17px}
+ #homeView .stat-note{font-size:9px}
+ #homeView .section-heading{margin:7px 2px 4px}
+ #homeView .payment-status-row{padding:7px 0}
+ #homeView .status-main small{font-size:9px}
+ #homeView .status-side>b{font-size:12px;margin-bottom:3px}
+ #homeView .status-pill{padding:4px 7px;font-size:9px}
+ #homeView .home-actions{margin:6px 0 3px}
+ #homeView .action-btn{min-height:43px;font-size:12px}
+ #homeView .recent-panel{padding:7px 10px}
+ #homeView .recent-empty p{font-size:10px}
+ .bottom .nav{min-height:49px}
+ .bottom .nav button{min-height:45px;font-size:10px}
+}
+@media(max-width:380px){
+ main{padding-left:10px;padding-right:10px}
+ #homeView .month-switch{gap:6px}
+ #homeView .month-switch-title b{font-size:15px}
+ #homeView .today-btn{padding:0 8px}
+ #homeView .status-main{gap:7px}
+ #homeView .status-side>b{font-size:12px}
+ #homeView .stat-value{font-size:17px}
+ #homeView .recent-panel{padding:8px 10px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .app-header{padding-top:calc(var(--bb-safe-top) + 5px);padding-bottom:6px}
+ .app-header h1{font-size:20px}
+ .app-header p{font-size:11px}
+ main{padding-top:5px;padding-bottom:4px}
+ #homeView .stats-grid{gap:5px;margin:4px 0 5px}
+ #homeView .stat-card{padding:6px 9px}
+ #homeView .balance-hero{padding:8px 12px}
+ #homeView .payment-status-row{padding:5px 0}
+ #homeView .recent-panel{margin-top:6px}
+ .bottom .nav{min-height:42px}
+ .bottom .nav button{min-height:38px}
+}
+
 </style></head><body>
 <header class="app-header"><div class="wrap"><div class="eyebrow">MIHINTALE · PERSONAL RECORD</div><h1>Boarding Buddy</h1><p id="headerMonth">Dinner and boarding expense tracker</p></div></header>
 <main>
