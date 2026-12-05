@@ -180,7 +180,28 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 </style></head><body>
 <header class="app-header"><div class="wrap"><div class="eyebrow">MIHINTALE · PERSONAL RECORD</div><h1>Boarding Buddy</h1><p id="headerMonth">Dinner and boarding expense tracker</p></div></header>
 <main>
-<div id="loadingScreen" class="loading-screen" role="status" aria-live="polite"><div class="loading-card"><div class="brand-mark">BB</div><div class="loader-spin" id="loaderSpin"></div><h2>Boarding Buddy</h2><p id="loadingMessage">Opening your records…</p><button id="retryBtn" class="btn primary hidden" onclick="bootApp()">Try again</button><div id="accessGate" class="hidden" style="text-align:left;margin-top:18px"><label>Email address</label><input id="accessEmail" type="email" autocomplete="username" value="sct21028@std.uwu.ac.lk" placeholder="Your account email"><label style="display:block;margin-top:12px">Password</label><input id="accessPassword" type="password" autocomplete="current-password" placeholder="Enter your account password"><button class="btn primary" id="accessLoginButton" style="width:100%;margin-top:14px" onclick="signInToExistingAccount()">Sign in once</button><p id="accessMessage" class="status" aria-live="polite">Sign in once. This device will remember your secure session, so you will not need to log in every time.</p></div></div></div>
+<div id="loadingScreen" class="loading-screen" role="status" aria-live="polite"><div class="loading-card"><div class="brand-mark">BB</div><div class="loader-spin" id="loaderSpin"></div><h2>Boarding Buddy</h2><p id="loadingMessage">Opening your records…</p><button id="retryBtn" class="btn primary hidden" onclick="bootApp()">Try again</button><div id="accessGate" class="hidden" style="text-align:left;margin-top:18px">
+ <label>Email address</label>
+ <input id="accessEmail" type="email" autocomplete="username" value="sct21028@std.uwu.ac.lk" placeholder="Your account email">
+ <label style="display:block;margin-top:12px">Password</label>
+ <input id="accessPassword" type="password" autocomplete="current-password" placeholder="Enter password">
+ <div id="confirmPasswordWrap" class="hidden"><label style="display:block;margin-top:12px">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter password again"></div>
+ <button class="btn primary" id="authSubmitButton" style="width:100%;margin-top:14px" onclick="submitAuth()">Sign in</button>
+ <div class="row" style="margin-top:10px;gap:8px">
+  <button class="btn soft" id="authModeButton" style="flex:1" onclick="setAuthMode(authMode==='signin'?'signup':'signin')">Create account</button>
+  <button class="btn outline" id="forgotPasswordButton" style="flex:1" onclick="sendPasswordReset()">Forgot password?</button>
+ </div>
+ <p id="accessMessage" class="status" aria-live="polite">Use your email and password. This device will remember you after sign-in.</p>
+</div>
+<div id="passwordRecoveryGate" class="hidden" style="text-align:left;margin-top:18px">
+ <b>Set a new password</b>
+ <label style="display:block;margin-top:12px">New password</label>
+ <input id="recoveryPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+ <label style="display:block;margin-top:12px">Confirm new password</label>
+ <input id="recoveryPasswordConfirm" type="password" autocomplete="new-password" placeholder="Enter it again">
+ <button class="btn primary" style="width:100%;margin-top:14px" onclick="saveRecoveredPassword()">Save password</button>
+ <p id="recoveryMessage" class="status" aria-live="polite">Choose a password you can remember.</p>
+</div></div></div>
 <div id="app" class="hidden">
 <section id="homeView" class="view active">
   <div class="month-switch">
@@ -246,7 +267,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 const SUPABASE_URL='https://gpingdcratvowblwrnqj.supabase.co';
 const KEY='sb_publishable_Ss6xI5-5M4dQHtwO7MkloQ_j0yYG2_V';
 let db=null,authListenerRegistered=false;
-function attachAuthListener(){if(db&&!authListenerRegistered){db.auth.onAuthStateChange((event,session)=>{if(session?.user)user=session.user;if(event==='USER_UPDATED'&&session?.user)renderAccountAccess()});authListenerRegistered=true}}
+function attachAuthListener(){if(db&&!authListenerRegistered){db.auth.onAuthStateChange((event,session)=>{if(session?.user)user=session.user;if(event==='USER_UPDATED'&&session?.user)renderAccountAccess();if(event==='PASSWORD_RECOVERY')showPasswordRecoveryGate()});authListenerRegistered=true}}
 async function ensureSupabaseClient(){
  if(db)return db;
  if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY);attachAuthListener();return db}
@@ -276,8 +297,104 @@ function showStartupError(message){document.getElementById('loaderSpin').classLi
 function showAccessGate(message='Enter your email to open your records on this device.'){document.getElementById('loaderSpin').classList.add('hidden');document.getElementById('retryBtn').classList.add('hidden');document.getElementById('loadingMessage').textContent='Access your private records';document.getElementById('accessGate').classList.remove('hidden');document.getElementById('accessMessage').textContent=message}
 function hideStartupScreen(){const screen=document.getElementById('loadingScreen');screen.classList.add('hide');setTimeout(()=>screen.classList.add('hidden'),380)}
 async function startApp(u){user=u;await loadData();renderAccountAccess();document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');hideStartupScreen()}
-async function bootApp(){if(booting)return;booting=true;document.getElementById('accessGate').classList.add('hidden');document.getElementById('retryBtn').classList.add('hidden');document.getElementById('loaderSpin').classList.remove('hidden');document.getElementById('loadingMessage').textContent='Opening your records…';try{await ensureSupabaseClient();const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session?.user){showAccessGate();return}await startApp(data.session.user)}catch(e){showStartupError(e?.message||'Could not open your records. Please try again.')}finally{booting=false}}
-async function signInToExistingAccount(){const email=document.getElementById('accessEmail').value.trim();const password=document.getElementById('accessPassword').value;const msg=document.getElementById('accessMessage');const btn=document.getElementById('accessLoginButton');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please check your account email.';return}if(!password){msg.textContent='Enter your existing account password.';return}btn.disabled=true;btn.textContent='Signing in…';msg.textContent='Connecting securely to your existing records…';try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!data.session||!data.user)throw new Error('Sign-in did not create a session. Please try again.');document.getElementById('accessPassword').value='';await startApp(data.user)}catch(e){msg.textContent=e?.message||'Could not sign in. Check the email and password.';btn.disabled=false;btn.textContent='Sign in once'}}
+let authMode='signin';
+function authRedirectUrl(){return window.BBNative?.isNative?'boardingbuddy://auth-callback':'https://poojithadilshan2001.github.io/Boarding-Buddy/'}
+function setAuthMode(mode){
+ authMode=mode==='signup'?'signup':'signin';
+ const signup=authMode==='signup';
+ document.getElementById('confirmPasswordWrap').classList.toggle('hidden',!signup);
+ document.getElementById('authSubmitButton').textContent=signup?'Create account':'Sign in';
+ document.getElementById('authModeButton').textContent=signup?'I already have an account':'Create account';
+ document.getElementById('forgotPasswordButton').classList.toggle('hidden',signup);
+ document.getElementById('accessMessage').textContent=signup?'Create your account once with your email and a password.':'Use your email and password. This device will remember you after sign-in.';
+}
+function showPasswordRecoveryGate(){
+ document.getElementById('loaderSpin').classList.add('hidden');
+ document.getElementById('retryBtn').classList.add('hidden');
+ document.getElementById('accessGate').classList.add('hidden');
+ document.getElementById('loadingMessage').textContent='Set a new password';
+ document.getElementById('passwordRecoveryGate').classList.remove('hidden');
+}
+async function saveRecoveredPassword(){
+ const password=document.getElementById('recoveryPassword').value;
+ const confirm=document.getElementById('recoveryPasswordConfirm').value;
+ const msg=document.getElementById('recoveryMessage');
+ if(password.length<8){msg.textContent='Use at least 8 characters for your password.';return}
+ if(password!==confirm){msg.textContent='The two passwords do not match.';return}
+ try{
+  const {data,error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  document.getElementById('recoveryPassword').value='';
+  document.getElementById('recoveryPasswordConfirm').value='';
+  document.getElementById('passwordRecoveryGate').classList.add('hidden');
+  msg.textContent='Password updated.';
+  await startApp(data.user);
+ }catch(e){msg.textContent=e?.message||'Could not update the password. Please try again.'}
+}
+async function bootApp(){
+ if(booting)return;
+ booting=true;
+ document.getElementById('accessGate').classList.add('hidden');
+ document.getElementById('passwordRecoveryGate').classList.add('hidden');
+ document.getElementById('retryBtn').classList.add('hidden');
+ document.getElementById('loaderSpin').classList.remove('hidden');
+ document.getElementById('loadingMessage').textContent='Opening your records…';
+ try{
+  await ensureSupabaseClient();
+  const hashParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  if(hashParams.get('type')==='recovery'){
+   showPasswordRecoveryGate();
+   return;
+  }
+  if(!data.session?.user){showAccessGate();return}
+  await startApp(data.session.user);
+ }catch(e){showStartupError(e?.message||'Could not open your records. Please try again.')}
+ finally{booting=false}
+}
+async function submitAuth(){
+ const email=document.getElementById('accessEmail').value.trim();
+ const password=document.getElementById('accessPassword').value;
+ const msg=document.getElementById('accessMessage');
+ const btn=document.getElementById('authSubmitButton');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';return}
+ if(password.length<8){msg.textContent='Use a password with at least 8 characters.';return}
+ btn.disabled=true;
+ btn.textContent=authMode==='signup'?'Creating…':'Signing in…';
+ try{
+  if(authMode==='signup'){
+   const confirm=document.getElementById('confirmPassword').value;
+   if(password!==confirm)throw new Error('The two passwords do not match.');
+   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:authRedirectUrl()}});
+   if(error)throw error;
+   if(data.session?.user){document.getElementById('accessPassword').value='';await startApp(data.session.user);return}
+   msg.textContent='Account request received. Check your email to confirm if this is a new account. If this email already has records, switch to Sign in or Forgot password so those records stay with the same account.';
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   if(!data.session||!data.user)throw new Error('Sign-in did not create a session. Please try again.');
+   document.getElementById('accessPassword').value='';
+   await startApp(data.user);
+  }
+ }catch(e){
+  const raw=e?.message||'Could not complete the request.';
+  msg.textContent=/already registered|already been registered|user exists/i.test(raw)?'An account already exists with this email. Use Sign in or Forgot password; do not create another account.':raw;
+ }finally{btn.disabled=false;btn.textContent=authMode==='signup'?'Create account':'Sign in'}
+}
+async function sendPasswordReset(){
+ const email=document.getElementById('accessEmail').value.trim();
+ const msg=document.getElementById('accessMessage');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Enter your account email first.';return}
+ const btn=document.getElementById('forgotPasswordButton');
+ btn.disabled=true;btn.textContent='Sending…';
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});
+  if(error)throw error;
+  msg.textContent='Password reset email sent. Open it on this device, set a new password, then sign in with that password on any device.';
+ }catch(e){msg.textContent=e?.message||'Could not send password reset email. Please try again later.'}
+ finally{btn.disabled=false;btn.textContent='Forgot password?'}
+}
 async function linkEmailToCurrentAccount(){if(!user?.is_anonymous){document.getElementById('accountAccessStatus').textContent='Your email access is already connected.';return}const email=document.getElementById('linkEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Enter a valid email address.');return}const {error}=await db.auth.updateUser({email});if(error){alert('Could not connect email: '+error.message);return}document.getElementById('accountAccessStatus').textContent='Confirmation link sent. Open the email and confirm it to keep this same account and its records.';document.getElementById('linkEmailForm').classList.add('hidden')}
 function renderAccountAccess(){const status=document.getElementById('accountAccessStatus'),form=document.getElementById('linkEmailForm');if(!status||!form)return;if(user?.is_anonymous){status.textContent='This device is using a private temporary session. Connect an email to access the same records from other devices.';form.classList.remove('hidden')}else{status.textContent='Email connected: '+(user?.email||'Your account');form.classList.add('hidden')}}
 
