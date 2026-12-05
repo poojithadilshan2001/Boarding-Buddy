@@ -1,26 +1,26 @@
 # Boarding Buddy Android build
 
-This repository builds a standalone Android app with Capacitor.
+The Android build is a standalone Capacitor app.
 
-- The Android app bundles the current `index.html` from the repository.
-- Dinner entries, payments and monthly rates continue to sync with the existing Supabase project.
-- The 9:00 PM reminder is scheduled locally on the phone; it does not require the server to send a push notification.
-- Email magic links return to the installed app through the `boardingbuddy://auth-callback` deep link.
+## Accounts and data
+- Use one email address and password for the account.
+- Sign in once on a device; the Supabase session is persisted locally so the app opens directly on later launches.
+- On another device, use the same email and password to access the same Supabase records.
+- Create account is available for a new email. If the email already owns records, use that existing account rather than creating a second account.
+- Forgot password sends one password-reset email. Open it to set a new password; this is only needed when the password is forgotten.
+- RLS remains enabled and scopes database records to the authenticated user.
 
-## Supabase Auth redirect
+The email address used for the existing boarding records already belongs to a confirmed account with dinner records. Do not create a duplicate account for that same email.
 
-Keep the current GitHub Pages Site URL. Add this exact value to Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
+## Local dinner reminder
+- A daily 9:00 PM dinner reminder is scheduled locally on the phone.
+- It can appear while the app is closed and does not depend on a push server.
+- Android notification permission and exact-alarm access are required for a punctual reminder.
+
+## Deep links
+Keep the GitHub Pages Site URL configured in Supabase Auth. Add this redirect URL for Android email confirmation/password recovery:
 
 `boardingbuddy://auth-callback`
 
-The redirect is required for sign-in links opened from the Android app.
-
-## Android reminder permissions
-
-On first use, Android asks for notification permission. Android 12+ also needs the user to allow the app under **Alarms & reminders** for an exact 9:00 PM reminder. If either permission is denied, open the reminder section in Settings and retry.
-
 ## Build
-
-The GitHub Actions workflow builds a debug-signed APK on pushes to the app source, then publishes it as a GitHub Release asset. It can also be started manually from Actions → Build Boarding Buddy Android APK.
-
-The APK installs as a standalone Android app. It is not yet a Google Play Store publication or a production Play-signed release.
+GitHub Actions builds a debug-signed APK and attaches it to a GitHub Release. This is a direct-install APK, not a Google Play Store production release.
