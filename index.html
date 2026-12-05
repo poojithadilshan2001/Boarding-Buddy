@@ -270,7 +270,7 @@ let db=null,authListenerRegistered=false;
 function attachAuthListener(){if(db&&!authListenerRegistered){db.auth.onAuthStateChange((event,session)=>{if(session?.user)user=session.user;if(event==='USER_UPDATED'&&session?.user)renderAccountAccess();if(event==='PASSWORD_RECOVERY')showPasswordRecoveryGate()});authListenerRegistered=true}}
 async function ensureSupabaseClient(){
  if(db)return db;
- if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY);attachAuthListener();return db}
+ if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});attachAuthListener();return db}
  const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];
  for(const src of sources){
   const loaded=await new Promise(resolve=>{
@@ -281,7 +281,7 @@ async function ensureSupabaseClient(){
    script.onerror=()=>resolve(false);
    document.head.appendChild(script);
   });
-  if(loaded){db=window.supabase.createClient(SUPABASE_URL,KEY);attachAuthListener();return db}
+  if(loaded){db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});attachAuthListener();return db}
  }
  throw new Error('Could not load the secure database connection. Check your internet connection and press Try again.');
 }
