@@ -26,13 +26,6 @@ if (!html.includes('id="nativeReminderPanel"')) {
   html = html.replace(marker, reminderPanel + '\n' + marker);
 }
 
-const oldMagicLink = "db.auth.signInWithOtp({email,options:{emailRedirectTo:'https://poojithadilshan2001.github.io/Boarding-Buddy/'}})";
-const newMagicLink = "db.auth.signInWithOtp({email,options:{emailRedirectTo:(window.BBNative?.isNative?'boardingbuddy://auth-callback':'https://poojithadilshan2001.github.io/Boarding-Buddy/')}})";
-if (!html.includes(newMagicLink)) {
-  if (!html.includes(oldMagicLink)) throw new Error('Could not find the magic-link redirect code.');
-  html = html.replace(oldMagicLink, newMagicLink);
-}
-
 const oldStartApp = "async function startApp(u){user=u;await loadData();renderAccountAccess();document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');hideStartupScreen()}";
 const newStartApp = "async function startApp(u){user=u;await loadData();renderAccountAccess();document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');hideStartupScreen();if(window.BBNative?.isNative)window.BBNative.ensureReminder()}";
 if (!html.includes(newStartApp)) {
@@ -45,21 +38,26 @@ window.addEventListener('boardingbuddy:authcallback', async (event) => {
   try {
     await ensureSupabaseClient();
     const incoming = new URL(event.detail.url);
+    const params = new URLSearchParams(incoming.hash.replace(/^#/, ''));
+    const authType = params.get('type') || incoming.searchParams.get('type');
     let result;
     const code = incoming.searchParams.get('code');
     if (code) {
       result = await db.auth.exchangeCodeForSession(code);
     } else {
-      const params = new URLSearchParams(incoming.hash.replace(/^#/, ''));
       const access_token = params.get('access_token');
       const refresh_token = params.get('refresh_token');
-      if (!access_token || !refresh_token) throw new Error('The sign-in link did not contain a valid session.');
+      if (!access_token || !refresh_token) throw new Error('The account link did not contain a valid session.');
       result = await db.auth.setSession({ access_token, refresh_token });
     }
     if (result.error) throw result.error;
+    if (authType === 'recovery') {
+      showPasswordRecoveryGate();
+      return;
+    }
     if (result.data?.session?.user) await startApp(result.data.session.user);
   } catch (error) {
-    showStartupError(error?.message || 'Could not complete email sign-in. Please open a new sign-in link.');
+    showStartupError(error?.message || 'Could not complete account verification. Please try again.');
   }
 });
 window.addEventListener('boardingbuddy:open-calendar', () => {
