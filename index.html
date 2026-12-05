@@ -42,6 +42,141 @@ body{padding-bottom:96px;background:var(--bg)}header{padding:18px 18px 20px;bord
 @media(min-width:600px){main{padding:18px 22px 28px}.stats-grid{gap:13px}.stat-card{padding:16px}.balance-hero{padding:22px}.hero-value{font-size:38px}.home-actions{gap:13px}}
 @media(max-width:380px){.month-switch{gap:6px;padding:7px}.month-arrow{width:39px;height:40px;flex-basis:39px}.month-switch-title b{font-size:15px}.today-btn{padding:0 8px}.stat-value{font-size:18px}.balance-hero{padding:17px}}
 
+
+/* Pixel 7a / Android edge-to-edge safe-area and full-height layout */
+:root{
+ --bb-safe-top:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));
+ --bb-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));
+ --surface:#fff;--surface-alt:#f4f7f5;--brand-header:#17483f;
+ color-scheme:light;
+}
+html,body{min-height:100%;min-height:100dvh}
+body{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:calc(82px + var(--bb-safe-bottom));background:var(--bg)}
+.app-header{flex:0 0 auto;padding-top:calc(var(--bb-safe-top) + 13px);padding-bottom:20px;background:var(--brand-header)}
+main{flex:1 0 auto;width:100%;padding:12px 13px 18px}
+#app{display:flex;flex:1 0 auto;flex-direction:column;min-height:100%}
+.view.active{flex:1 0 auto}
+#homeView.active{display:flex;flex-direction:column;min-height:calc(100dvh - var(--bb-safe-top) - 245px)}
+#calendarView.active{display:flex;flex-direction:column;min-height:calc(100dvh - var(--bb-safe-top) - 235px)}
+#calendarView .month-switch{flex:0 0 auto}
+.calendar-panel{display:flex;flex:1 0 auto;flex-direction:column;min-height:0}
+#calendarView .week{flex:0 0 auto}
+#calendar{flex:1 0 auto;grid-auto-rows:minmax(58px,1fr);align-content:stretch}
+.day{min-height:58px}
+.bottom{padding:7px 8px calc(7px + var(--bb-safe-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.bottom .nav{min-height:66px}
+.recent-panel{margin-top:13px;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #173f3807}
+.recent-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.recent-heading b{font-size:14px}
+.text-link{border:0;background:transparent;color:var(--g);font-size:12px;font-weight:800;padding:8px}
+.recent-payment{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.recent-payment:first-child{border-top:0}
+.recent-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:10px;background:var(--surface-alt);font-size:16px}
+.recent-info{flex:1;min-width:0}
+.recent-info b{display:block;font-size:12px}
+.recent-info small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+.recent-amount{font-size:13px;font-weight:850;white-space:nowrap}
+.recent-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 2px}
+.recent-empty p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+.calendar-panel .muted{margin-bottom:10px}
+.calendar-panel .calendar-summary{margin-top:auto;padding-top:12px}
+.week div{font-size:11px;font-weight:750}
+.month-switch,.today-btn,.stat-card,.status-panel,.view .panel,.panel,.card{background:var(--surface);border-color:var(--line)}
+input,select,textarea,.monthnav button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.theme-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border:1px solid var(--line);background:var(--surface-alt);border-radius:13px}
+.theme-switch button{min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:13px;font-weight:800}
+.theme-switch button span{font-size:16px;margin-right:5px}
+.theme-switch button.active{background:var(--g);color:#fff;box-shadow:0 2px 6px #00000018}
+.theme-caption{margin:8px 2px 0;font-size:10px;color:var(--muted)}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --g:#17483f;--g2:#263c33;--bg:#101714;--ink:#eef4f0;--muted:#b0beb6;--line:#35433b;
+ --surface:#1b2520;--surface-alt:#24312a;--brand-header:#123b32;
+ --amber:#ffd28a;--amber-bg:#493516;--green:#98e2b9;--green-bg:#153b2a;
+ --red:#ffb4b4;--red-bg:#472626;
+}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"] .app-header{background:var(--brand-header);color:#f5faf7}
+:root[data-theme="dark"] .app-header p{color:#d2e7de}
+:root[data-theme="dark"] .month-switch,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .status-panel,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .recent-panel,
+:root[data-theme="dark"] .loading-card,
+:root[data-theme="dark"] .sheet{background:var(--surface);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .month-switch-title b,
+:root[data-theme="dark"] .stat-value,
+:root[data-theme="dark"] .status-main b,
+:root[data-theme="dark"] .status-side>b,
+:root[data-theme="dark"] .section-heading b,
+:root[data-theme="dark"] .recent-heading b,
+:root[data-theme="dark"] .recent-info b,
+:root[data-theme="dark"] .item b,
+:root[data-theme="dark"] .line b{color:var(--ink)}
+:root[data-theme="dark"] .today-btn,
+:root[data-theme="dark"] .monthnav button,
+:root[data-theme="dark"] .outline{background:var(--surface-alt);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .soft{background:#2a463a;color:#c4efda}
+:root[data-theme="dark"] .primary{background:#176048;color:#fff}
+:root[data-theme="dark"] .danger{background:#482727;color:#ffd4d4}
+:root[data-theme="dark"] .month-arrow{background:#29463a;color:#d4f1e2}
+:root[data-theme="dark"] .balance-hero{background:linear-gradient(135deg,#123f35,#1d5a49);color:#fff}
+:root[data-theme="dark"] .balance-top{color:#e6f4ed}
+:root[data-theme="dark"] .hero-meta{color:#d1e8dd}
+:root[data-theme="dark"] .status-pill.paid{background:#173e2c;color:#a5edc3}
+:root[data-theme="dark"] .status-pill.due{background:#503b1a;color:#ffda97}
+:root[data-theme="dark"] .status-pill.partial{background:#50331c;color:#ffd2a0}
+:root[data-theme="dark"] .status-pill.none{background:#303b35;color:#c4d0c9}
+:root[data-theme="dark"] .balance-hero .status-pill.paid{background:#c9f5dc;color:#155638}
+:root[data-theme="dark"] .balance-hero .status-pill.due,
+:root[data-theme="dark"] .balance-hero .status-pill.partial{background:#ffedc8;color:#875007}
+:root[data-theme="dark"] .balance-hero .status-pill.none{background:#e8eeeb;color:#52615a}
+:root[data-theme="dark"] .stat-icon.dinner-icon{background:#49351f}
+:root[data-theme="dark"] .stat-icon.boarding-icon{background:#28364b}
+:root[data-theme="dark"] .stat-icon.paid-icon{background:#183c2d;color:#a5edc3}
+:root[data-theme="dark"] .stat-icon.total-icon{background:#39314d;color:#d0c2ff}
+:root[data-theme="dark"] .status-symbol,
+:root[data-theme="dark"] .recent-icon{background:#29362f}
+:root[data-theme="dark"] .calendar-summary>div{background:#26332c}
+:root[data-theme="dark"] .day{background:var(--surface);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .day.done{background:#214637;border-color:#477b62;color:#d3f5e3;box-shadow:inset 0 0 0 1px #477b62}
+:root[data-theme="dark"] .day.today{outline-color:#b5efd0}
+:root[data-theme="dark"] .day.empty{background:transparent;border-color:transparent}
+:root[data-theme="dark"] .week div{color:#b8c5bd}
+:root[data-theme="dark"] .line,
+:root[data-theme="dark"] .item,
+:root[data-theme="dark"] .payment-status-row+.payment-status-row,
+:root[data-theme="dark"] .recent-payment{border-color:var(--line)}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea{background:#202c25;color:var(--ink);border-color:#45554b}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder{color:#a9b8af}
+:root[data-theme="dark"] label{color:#c3cec7}
+:root[data-theme="dark"] .bottom{background:#151e19;border-color:#35433b}
+:root[data-theme="dark"] .nav button{color:#adbbb2}
+:root[data-theme="dark"] .nav button.active{background:#263f34;color:#c4efd9}
+:root[data-theme="dark"] .theme-switch{background:#111a15;border-color:#35433b}
+:root[data-theme="dark"] .theme-switch button.active{background:#315b47;color:#fff}
+:root[data-theme="dark"] .text-link{color:#a9e6c5}
+:root[data-theme="dark"] .toast{background:#1d3a2c;color:#baf0cf}
+:root[data-theme="dark"] .modal{background:#030806c9}
+:root[data-theme="dark"] .loading-screen{background:var(--bg)}
+:root[data-theme="dark"] .loading-card h2{color:#c5efda}
+:root[data-theme="dark"] .brand-mark{background:#17483f;color:white}
+:root[data-theme="dark"] .sheet .sheethead h3{color:var(--ink)}
+:root[data-theme="dark"] .auth{background:var(--surface)}
+@media(max-width:380px){
+ .app-header h1{font-size:23px}
+ .hero-value{font-size:31px}
+ .recent-panel{padding:11px 12px}
+ #calendar{grid-auto-rows:minmax(54px,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head><body>
 <header class="app-header"><div class="wrap"><div class="eyebrow">MIHINTALE · PERSONAL RECORD</div><h1>Boarding Buddy</h1><p id="headerMonth">Dinner and boarding expense tracker</p></div></header>
 <main>
@@ -71,6 +206,10 @@ body{padding-bottom:96px;background:var(--bg)}header{padding:18px 18px 20px;bord
     <div class="payment-status-row"><div class="status-main"><div class="status-symbol">🏠</div><div><b>Boarding</b><small id="boardingPaidMeta">No payments yet</small></div></div><div class="status-side"><b id="boardingBalance">Rs. 0</b><span class="status-pill" id="boardingStatus">No charge</span></div></div>
   </section>
   <div class="home-actions"><button class="btn primary action-btn" onclick="tab('calendar')"><span>✓</span> Mark dinner</button><button class="btn soft action-btn" onclick="openPayment()"><span>＋</span> Add payment</button></div>
+  <section class="recent-panel">
+    <div class="recent-heading"><b>Recent payments</b><button class="text-link" onclick="tab('history')">View all</button></div>
+    <div id="recentPayments"></div>
+  </section>
 </section>
 <section id="calendarView" class="view">
  <div class="month-switch">
@@ -79,7 +218,7 @@ body{padding-bottom:96px;background:var(--bg)}header{padding:18px 18px 20px;bord
   <button class="month-arrow" onclick="changeMonth(1)" aria-label="Next month">›</button>
   <button class="today-btn" onclick="goToCurrentMonth()">Today</button>
  </div>
- <section class="panel" style="padding:14px 12px">
+ <section class="panel calendar-panel">
   <div class="week"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
   <div class="calendar" id="calendar"></div>
   <p class="muted" style="margin:12px 3px">Tap a date when you receive dinner. Tap again to remove the tick.</p>
@@ -90,7 +229,16 @@ body{padding-bottom:96px;background:var(--bg)}header{padding:18px 18px 20px;bord
  </section>
  </section>
 <section id="historyView" class="view"><section class="panel"><div class="row"><b>Payment history</b><button class="btn primary" onclick="openPayment()">＋ Add</button></div><div class="formgrid"><div><label>Month</label><input type="month" id="historyMonth" onchange="renderHistory()"></div><div><label>Category</label><select id="historyFilter" onchange="renderHistory()"><option value="all">All</option><option value="dinner">Dinner</option><option value="boarding">Boarding</option></select></div></div><div id="paymentList"></div></section><section class="panel"><b>Monthly history</b><div id="monthlyHistory"></div></section></section>
-<section id="settingsView" class="view"><section class="panel"><b>Monthly rates</b><p class="muted">Rates are saved from the selected month onward. Older months keep their historical rates.</p><label>Apply rates from month</label><input type="month" id="rateMonth" value="2026-12"><div class="formgrid"><div><label>Dinner price (LKR)</label><input type="number" min="0" id="mealRate" value="200"></div><div><label>Boarding fee (LKR)</label><input type="number" min="0" id="rentRate" value="15000"></div></div><button class="btn primary" style="margin-top:14px" onclick="saveRates()">Save rates</button></section><section class="panel"><b>Access on other devices</b><p class="muted">Connect your email once. Then use the emailed sign-in link to open the same records on another phone or computer.</p><div id="accountAccessStatus" class="status"></div><div id="linkEmailForm"><label>Email address</label><input id="linkEmail" type="email" autocomplete="email" placeholder="Your email address"><button class="btn soft" style="margin-top:10px" onclick="linkEmailToCurrentAccount()">Connect email</button></div></section><section class="panel"><b>Backup & export</b><p class="muted">Download a backup regularly. You can restore this JSON file if you change browser or device.</p><div class="actions"><button class="btn soft" onclick="exportCSV()">Export CSV</button><button class="btn outline" onclick="exportJSON()">Export JSON</button><button class="btn outline" onclick="document.getElementById('restoreFile').click()">Import JSON</button></div><input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="restoreJSON(event)"><div id="settingsStatus" class="status"></div></section></section>
+<section id="settingsView" class="view">
+<section class="panel appearance-panel">
+  <div class="row"><div><b>Appearance</b><p class="muted">Choose a comfortable display theme.</p></div></div>
+  <div class="theme-switch" role="group" aria-label="App appearance">
+    <button type="button" id="themeLightBtn" onclick="setTheme('light')"><span>☀</span> Light</button>
+    <button type="button" id="themeDarkBtn" onclick="setTheme('dark')"><span>☾</span> Dark</button>
+  </div>
+  <p class="theme-caption" id="themeCaption">Light theme selected on this device.</p>
+</section>
+<section class="panel"><b>Monthly rates</b><p class="muted">Rates are saved from the selected month onward. Older months keep their historical rates.</p><label>Apply rates from month</label><input type="month" id="rateMonth" value="2026-12"><div class="formgrid"><div><label>Dinner price (LKR)</label><input type="number" min="0" id="mealRate" value="200"></div><div><label>Boarding fee (LKR)</label><input type="number" min="0" id="rentRate" value="15000"></div></div><button class="btn primary" style="margin-top:14px" onclick="saveRates()">Save rates</button></section><section class="panel"><b>Access on other devices</b><p class="muted">Connect your email once. Then use the emailed sign-in link to open the same records on another phone or computer.</p><div id="accountAccessStatus" class="status"></div><div id="linkEmailForm"><label>Email address</label><input id="linkEmail" type="email" autocomplete="email" placeholder="Your email address"><button class="btn soft" style="margin-top:10px" onclick="linkEmailToCurrentAccount()">Connect email</button></div></section><section class="panel"><b>Backup & export</b><p class="muted">Download a backup regularly. You can restore this JSON file if you change browser or device.</p><div class="actions"><button class="btn soft" onclick="exportCSV()">Export CSV</button><button class="btn outline" onclick="exportJSON()">Export JSON</button><button class="btn outline" onclick="document.getElementById('restoreFile').click()">Import JSON</button></div><input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="restoreJSON(event)"><div id="settingsStatus" class="status"></div></section></section>
 </div></main>
 <div class="bottom hidden" id="bottomNav"><div class="nav"><button class="active" data-tab="home" onclick="tab('home')"><span>⌂</span>Home</button><button data-tab="calendar" onclick="tab('calendar')"><span>▦</span>Calendar</button><button data-tab="history" onclick="tab('history')"><span>↕</span>Payments</button><button data-tab="settings" onclick="tab('settings')"><span>⚙</span>Settings</button></div></div>
 <div class="modal" id="paymentModal"><div class="sheet"><div class="sheethead"><h3 id="paymentTitle">Add payment</h3><button class="btn outline" onclick="closePayment()">✕</button></div><form id="paymentForm"><input type="hidden" id="paymentId"><label>Payment date</label><input type="date" id="paymentDate" required><label>Category</label><select id="paymentType"><option value="dinner">Dinner</option><option value="boarding">Boarding</option></select><label>Amount (LKR)</label><input type="number" id="paymentAmount" min="1" step="0.01" required><label>Note (optional)</label><input id="paymentNote" maxlength="200" placeholder="e.g. Paid in cash"><div class="actions"><button class="btn primary" type="submit">Save payment</button><button class="btn danger" type="button" id="deletePaymentBtn" onclick="deletePayment()">Delete</button></div></form></div></div>
@@ -186,6 +334,7 @@ function render(){
  document.getElementById('rentRate').value=rateFor(k).rent;
  drawCalendar();
  renderHistory();
+ renderRecentPayments();
 }
 function drawCalendar(){const el=document.getElementById('calendar');el.innerHTML='';const y=shown.getFullYear(),m=shown.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),k=keyOfDate(shown);for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';el.append(e)}for(let d=1;d<=n;d++){const date=k+'-'+String(d).padStart(2,'0'),done=meals.some(x=>x.dinner_date===date),b=document.createElement('button');b.className='day'+(done?' done':'')+(date===todayISO()?' today':'');b.setAttribute('aria-label',date+(done?', dinner received':', no dinner recorded'));b.setAttribute('aria-pressed',String(done));b.innerHTML='<span class="n">'+d+'</span><span class="state">'+(done?'✓ Received':'')+'</span>';b.onclick=()=>toggleMeal(date);el.append(b)}}
 async function toggleMeal(date){const found=meals.find(x=>x.dinner_date===date);let result;if(found)result=await db.from('dinner_entries').delete().eq('id',found.id);else{const r=rateFor(monthKey(date));result=await db.from('dinner_entries').insert({user_id:user.id,dinner_date:date,charge_amount:r.meal})}if(result.error){alert('Save failed: '+result.error.message);return}await loadData()}
@@ -202,5 +351,41 @@ function download(name,data,type){const blob=new Blob([data],{type}),url=URL.cre
 function exportCSV(){const rows=[['Date','Category','Amount LKR','Note'],...payments.map(p=>[p.payment_date,p.category,p.amount,p.note||'']),...meals.map(m=>[m.dinner_date,'dinner charge',m.charge_amount,'Dinner received'])];download('boarding-buddy-records.csv',rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
 function exportJSON(){download('boarding-buddy-backup.json',JSON.stringify({version:1,exported_at:new Date().toISOString(),meals,payments,rates},null,2),'application/json')}
 async function restoreJSON(event){const file=event.target.files?.[0];event.target.value='';if(!file)return;try{const backup=JSON.parse(await file.text());if(!backup||!Array.isArray(backup.meals)||!Array.isArray(backup.payments)||!Array.isArray(backup.rates))throw new Error('This is not a valid Boarding Buddy backup file.');if(!confirm('Import and merge '+backup.meals.length+' dinner records, '+backup.payments.length+' payments and '+backup.rates.length+' rate records? Existing records will not be deleted.'))return;const mealRows=backup.meals.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.dinner_date)&&Number.isFinite(Number(x.charge_amount))).map(x=>({id:x.id,user_id:user.id,dinner_date:x.dinner_date,charge_amount:Number(x.charge_amount),note:x.note||null}));const paymentRows=backup.payments.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.payment_date)&&['dinner','boarding'].includes(x.category)&&Number(x.amount)>0).map(x=>({id:x.id,user_id:user.id,payment_date:x.payment_date,category:x.category,amount:Number(x.amount),note:x.note||null}));const rateRows=backup.rates.filter(x=>/^\d{4}-\d{2}-01$/.test(x.effective_month)&&Number(x.dinner_price)>=0&&Number(x.boarding_fee)>=0).map(x=>({id:x.id,user_id:user.id,effective_month:x.effective_month,dinner_price:Number(x.dinner_price),boarding_fee:Number(x.boarding_fee)}));if(mealRows.length){const r=await db.from('dinner_entries').upsert(mealRows,{onConflict:'user_id,dinner_date'});if(r.error)throw r.error}if(paymentRows.length){const r=await db.from('payments').upsert(paymentRows,{onConflict:'id'});if(r.error)throw r.error}if(rateRows.length){const r=await db.from('monthly_fee_rates').upsert(rateRows,{onConflict:'user_id,effective_month'});if(r.error)throw r.error}await loadData();notify('Backup imported successfully. '+mealRows.length+' dinners, '+paymentRows.length+' payments and '+rateRows.length+' rate records merged.')}catch(e){alert('Could not import backup: '+(e?.message||e))}}
+
+function getSavedTheme(){try{return localStorage.getItem('boardingBuddyTheme')==='dark'?'dark':'light'}catch{return 'light'}}
+function setTheme(theme){
+ const selected=theme==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=selected;
+ try{localStorage.setItem('boardingBuddyTheme',selected)}catch{}
+ const light=document.getElementById('themeLightBtn'),dark=document.getElementById('themeDarkBtn');
+ if(light){light.classList.toggle('active',selected==='light');light.setAttribute('aria-pressed',String(selected==='light'))}
+ if(dark){dark.classList.toggle('active',selected==='dark');dark.setAttribute('aria-pressed',String(selected==='dark'))}
+ const caption=document.getElementById('themeCaption');
+ if(caption)caption.textContent=(selected==='dark'?'Dark':'Light')+' theme selected on this device.';
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=selected==='dark'?'#123b32':'#17483f';
+ window.BBNative?.setSystemBarsTheme?.(selected);
+}
+function initTheme(){setTheme(getSavedTheme())}
+function renderRecentPayments(){
+ const host=document.getElementById('recentPayments');if(!host)return;
+ const recent=payments.slice(0,2);
+ if(!recent.length){
+  host.innerHTML='<div class="recent-empty"><p>No payments recorded yet. Your latest payments will appear here.</p><button class="btn soft" onclick="openPayment()">+ Add</button></div>';
+  return;
+ }
+ host.innerHTML='';
+ recent.forEach(p=>{
+  const el=document.createElement('div');el.className='recent-payment';
+  const title=p.category==='dinner'?'Dinner payment':'Boarding payment';
+  const icon=p.category==='dinner'?'🍽':'🏠';
+  const d=new Date(p.payment_date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  el.innerHTML='<div class="recent-icon">'+icon+'</div><div class="recent-info"><b>'+title+'</b><small>'+esc(d)+(p.note?' · '+esc(p.note):'')+'</small></div><div class="recent-amount">'+money(p.amount)+'</div>';
+  el.onclick=()=>openPayment(p.id);
+  host.appendChild(el);
+ });
+}
+
+initTheme();
 bootApp();
 </script></body></html>
