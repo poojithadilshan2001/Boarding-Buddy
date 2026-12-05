@@ -24,13 +24,13 @@
 <div class="bottom hidden" id="bottomNav"><div class="nav"><button class="active" data-tab="home" onclick="tab('home')"><span>⌂</span>Home</button><button data-tab="calendar" onclick="tab('calendar')"><span>▦</span>Calendar</button><button data-tab="history" onclick="tab('history')"><span>↕</span>Payments</button><button data-tab="settings" onclick="tab('settings')"><span>⚙</span>Settings</button></div></div>
 <div class="modal" id="paymentModal"><div class="sheet"><div class="sheethead"><h3 id="paymentTitle">Add payment</h3><button class="btn outline" onclick="closePayment()">✕</button></div><form id="paymentForm"><input type="hidden" id="paymentId"><label>Payment date</label><input type="date" id="paymentDate" required><label>Category</label><select id="paymentType"><option value="dinner">Dinner</option><option value="boarding">Boarding</option></select><label>Amount (LKR)</label><input type="number" id="paymentAmount" min="1" step="0.01" required><label>Note (optional)</label><input id="paymentNote" maxlength="200" placeholder="e.g. Paid in cash"><div class="actions"><button class="btn primary" type="submit">Save payment</button><button class="btn danger" type="button" id="deletePaymentBtn" onclick="deletePayment()">Delete</button></div></form></div></div>
 <script>
-const URL='https://gpingdcratvowblwrnqj.supabase.co';
+const SUPABASE_URL='https://gpingdcratvowblwrnqj.supabase.co';
 const KEY='sb_publishable_Ss6xI5-5M4dQHtwO7MkloQ_j0yYG2_V';
 let db=null,authListenerRegistered=false;
 function attachAuthListener(){if(db&&!authListenerRegistered){db.auth.onAuthStateChange((event,session)=>{if(session?.user)user=session.user;if(event==='USER_UPDATED'&&session?.user)renderAccountAccess()});authListenerRegistered=true}}
 async function ensureSupabaseClient(){
  if(db)return db;
- if(window.supabase?.createClient){db=window.supabase.createClient(URL,KEY);attachAuthListener();return db}
+ if(window.supabase?.createClient){db=window.supabase.createClient(SUPABASE_URL,KEY);attachAuthListener();return db}
  const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];
  for(const src of sources){
   const loaded=await new Promise(resolve=>{
@@ -41,7 +41,7 @@ async function ensureSupabaseClient(){
    script.onerror=()=>resolve(false);
    document.head.appendChild(script);
   });
-  if(loaded){db=window.supabase.createClient(URL,KEY);attachAuthListener();return db}
+  if(loaded){db=window.supabase.createClient(SUPABASE_URL,KEY);attachAuthListener();return db}
  }
  throw new Error('Could not load the secure database connection. Check your internet connection and press Try again.');
 }
