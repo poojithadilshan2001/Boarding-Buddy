@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, SystemBarType } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
@@ -119,11 +119,32 @@ async function ensureReminder() {
   }
 }
 
+async function setSystemBarsTheme(theme = 'light') {
+  if (!isNative) return;
+  try {
+    // The header stays dark green in both app themes, so status icons stay light.
+    await SystemBars.setStyle({
+      style: SystemBarsStyle.Dark,
+      bar: SystemBarType.StatusBar
+    });
+    // The bottom navigation surface follows the selected theme.
+    await SystemBars.setStyle({
+      style: theme === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light,
+      bar: SystemBarType.NavigationBar
+    });
+  } catch (error) {
+    console.warn('Could not update Android system bar appearance:', error);
+  }
+}
+
 window.BBNative = {
   isNative,
   ensureReminder,
-  enableReminder
+  enableReminder,
+  setSystemBarsTheme
 };
+
+setSystemBarsTheme(document.documentElement.dataset.theme || 'light');
 
 if (isNative) {
   await App.addListener('appUrlOpen', ({ url }) => forwardAuthUrl(url));
