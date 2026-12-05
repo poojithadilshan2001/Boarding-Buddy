@@ -5,6 +5,11 @@
   "plugins": {
     "LocalNotifications": {
       "iconColor": "#17483F"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK",
+      "hidden": false
     }
   }
 }
